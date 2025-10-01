@@ -25,7 +25,8 @@ python main.py --repo <url> --n <number> --out <path>
 
 Arguments:
 - `--repo`: remote URL to the git repository
-- `--n`: Number of commits from HEAD to scan (default 1)
+- `--n`: number of commits from HEAD to scan (default 1)
+- `--out`: report location (default report.json)
 
 ### Output
 `report.json` contains an array of findings with fields:
