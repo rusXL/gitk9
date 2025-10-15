@@ -3,6 +3,7 @@
 Scans the last N commits of a Git repository for potential secrets using a single LLM pass per commit, enriched with entropy heuristics and sufficient metadata in the output to locate findings.
 
 ### Setup
+
 - Python 3.10+
 - Install deps:
 
@@ -24,19 +25,21 @@ python main.py --repo <url> --n <number> --out <path>
 ```
 
 Arguments:
+
 - `--repo`: remote URL to the git repository
 - `--n`: number of commits from HEAD to scan (default 1)
 - `--out`: report location (default report.json)
 
 ### Output
+
 `report.json` contains an array of findings with fields:
+
 - `commit`, `author`, `email`, `date`
 - `file` (may be null), `line_start` (when determinable)
-- `finding` (snippet), `secret`, `rule` (type), 
+- `finding` (snippet), `secret`, `rule` (type),
 - `rationale`, `confidence`
 
 following [Gitleaks format](https://github.com/gitleaks/gitleaks)
-
 
 ### Test
 
@@ -50,9 +53,10 @@ python main.py --repo https://github.com/rusXL/fake-leaks --n 5 --out report.jso
 
 ### Workflow
 
-![What happens to your commit](https://media.discordapp.net/attachments/801901227943788614/1422652391706202214/image.png?ex=68dd73c9&is=68dc2249&hm=196783bd32bf8131077444e4d38671dec7ad047b3841f317d68a5792beb52a69&=&format=webp&quality=lossless&width=898&height=1337)
+![What happens to your commit](diagram.png)
 
-#### `main.py` 
+#### `main.py`
+
 Entry point of the program. Here the request is validated and sent to `scanner.py`, later the result gets cleared from dublicates and is written to `report.json`.
 
 #### `scanner.py`
@@ -67,7 +71,5 @@ An alternative approach could be to call the LLM on each individual diff and the
 
 Given these considerations, I opted to include the metadata directly in the aggregated prompt and rely on prompt engineering to ensure accurate and reliable output.
 
-`def scan_repo` - Clones the repo. Then for each commit aggregates its content into a single text prompt. 
+`def scan_repo` - Clones the repo. Then for each commit aggregates its content into a single text prompt.
 The commit metadata is appended to the detected `Leak`(s) (llm output) to become `LeakReport`(s), which are then added to the results and returned at the end.
-
-
